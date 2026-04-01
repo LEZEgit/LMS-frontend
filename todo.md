@@ -1,0 +1,1 @@
+1. work on sidebarfooterprofile in the collapsible="icon" for the Sidebar component

@@ -5,6 +5,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -41,10 +42,11 @@ export function AppSidebar() {
   // -------------------
 
   return (
-    <Sidebar>
+    <Sidebar collapsible="icon">
       <SidebarHeader />
       <SidebarContent>
-        <SidebarGroup />
+        <SidebarGroup>
+          <SidebarGroupLabel>Overview</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
             {overviewItems.map((item) => {
@@ -64,8 +66,9 @@ export function AppSidebar() {
             })}
           </SidebarMenu>
         </SidebarGroupContent>
-        <SidebarGroup />
-        <SidebarGroup />
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Manage</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
             {manageItems.map((item) => {
@@ -85,8 +88,9 @@ export function AppSidebar() {
             })}
           </SidebarMenu>
         </SidebarGroupContent>
-        <SidebarGroup />
-        <SidebarGroup />
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Personal</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
             {personalItems.map((item) => {
@@ -106,7 +110,7 @@ export function AppSidebar() {
             })}
           </SidebarMenu>
         </SidebarGroupContent>
-        <SidebarGroup />
+        </SidebarGroup>
       </SidebarContent>
       {/* We use flex layout to push it to the absolute bottom. */}
       <div className="mt-auto pt-4">
