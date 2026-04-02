@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Settings, User, LogOut, MoreHorizontal } from "lucide-react"
+import { Settings, User } from "lucide-react"
 import { useSidebar } from "@/components/ui/sidebar"
 import {
   Popover,
@@ -34,7 +34,7 @@ export function SidebarProfile() {
           {/* We just show the avatar with no outline or border */}
           <PopoverTrigger asChild>
             <div className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-sidebar-accent transition-transform hover:scale-105">
-              <Avatar className="h-12 w-12 rounded-full border-2 border-white">
+              <Avatar className="h-10 w-10 rounded-full border-2 border-white">
                 <AvatarImage src="https://avatars.githubusercontent.com/u/153212817" />
                 <AvatarFallback>
                   <User className="h-5 w-5 text-muted-foreground" />

@@ -16,6 +16,7 @@ import { ManageItems, OverviewItems, PersonalItems, UserRole } from "@/lib/navig
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { SidebarProfile } from "./SidebarProfile"
+import SidebarHeaderT from "./SidebarHeaderT"
 
 export function AppSidebar() {
   const pathname = usePathname()
@@ -43,7 +44,9 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader />
+      <SidebarHeader>
+        <SidebarHeaderT />
+      </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Overview</SidebarGroupLabel>

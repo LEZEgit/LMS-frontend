@@ -14,11 +14,10 @@ const Navbar = () => {
   return (
     <nav className="flex items-center justify-between p-2">
       {/* left */}
-      <SidebarTrigger variant="secondary" size="icon-lg" />
+      <p>Breadcrumb</p>
       {/* right */}
       <div className="flex items-center gap-4">
         <ModeToggle />
-        <HomeIcon />
         {/*Theme change*/}
       </div>
     </nav>
