@@ -27,7 +27,7 @@ const SidebarHeaderT = () => {
 
   // --- CONDITION 2: SIDEBAR IS EXPANDED ---
   return (
-    <div className="mt-auto w-full p-1">
+    <div className="mt-auto w-full p-1 border border-sidebar-border bg-sidebar rounded-xl">
       {/* <motion.div
         layout
         className="flex w-full cursor-pointer flex-col overflow-hidden border border-sidebar-border bg-sidebar text-sidebar-foreground shadow-sm"
@@ -43,7 +43,7 @@ const SidebarHeaderT = () => {
           layout="position"
           className="flex h-16 shrink-0 items-center justify-between p-2"
         > */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <div
           onClick={toggleSidebar}
           className="cursor-pointer"

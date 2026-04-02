@@ -78,7 +78,7 @@ export function SidebarProfile() {
     <div className="mt-auto w-full p-2">
       <motion.div
         layout
-        className="flex w-full cursor-pointer flex-col overflow-hidden border border-sidebar-border bg-sidebar text-sidebar-foreground shadow-sm"
+        className="flex w-full cursor-pointer flex-col overflow-hidden border border-sidebar-border bg-sidebar-primary-foreground text-sidebar-foreground shadow-sm"
         onClick={() => setIsOpen(!isOpen)}
         initial={false}
         animate={{

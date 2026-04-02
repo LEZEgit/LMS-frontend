@@ -10,6 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarSeparator,
 } from "@/components/ui/sidebar"
 
 import { ManageItems, OverviewItems, PersonalItems, UserRole } from "@/lib/navigation"
@@ -70,6 +71,7 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroupContent>
         </SidebarGroup>
+        <SidebarSeparator />
         <SidebarGroup>
           <SidebarGroupLabel>Manage</SidebarGroupLabel>
         <SidebarGroupContent>
@@ -92,6 +94,7 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroupContent>
         </SidebarGroup>
+        <SidebarSeparator />
         <SidebarGroup>
           <SidebarGroupLabel>Personal</SidebarGroupLabel>
         <SidebarGroupContent>
