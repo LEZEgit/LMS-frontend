@@ -5,10 +5,11 @@ import { DataTable } from "./data-table"
 import { useState } from "react"
 import { Input } from "@/components/ui/input"
 import { Search } from "lucide-react"
+import AddUsersButton from "@/components/AddUsersButton"
 
 // async function getData(): Promise<User[]> { // would be useful when connecting with the backend
-  // Fetch data from API here.
-  function getData(): User[] {
+// Fetch data from API here.
+function getData(): User[] {
   return [
     {
       id: "728ed52f",
@@ -88,56 +89,54 @@ export default function Users() {
 
   return (
     <>
-      <div className="mb-6 grid w-full grid-cols-1 gap-4 pt-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid w-full grid-cols-2 grid-rows-2 gap-4 pt-1 sm:grid-cols-2 sm:grid-rows-1 lg:grid-cols-4 text-card-foreground">
         {/* Card 1 */}
         <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-slate-700">
-          <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          <span className="text-xs font-semibold tracking-wider uppercase">
             Total Users
           </span>
-          <span className="mt-1 text-2xl font-bold text-white">1,234</span>
+          <span className="mt-1 text-2xl font-bold">1,234</span>
         </div>
 
         {/* Card 2 */}
-        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-slate-700">
-          <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        <div className="flex flex-col justify-between rounded-lg border text-card-foreground border-border bg-card p-4 transition-colors hover:border-slate-700">
+          <span className="text-xs font-semibold tracking-wider uppercase">
             Active Users
           </span>
           <span className="mt-1 text-2xl font-bold text-emerald-400">892</span>
         </div>
 
         {/* Card 3 */}
-        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-slate-700">
-          <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        <div className="flex flex-col justify-between rounded-lg border text-card-foreground border-border bg-card p-4 transition-colors hover:border-slate-700">
+          <span className="text-xs font-semibold tracking-wider uppercase">
             Total Readers
           </span>
-          <span className="mt-1 text-2xl font-bold text-white">1,100</span>
+          <span className="mt-1 text-2xl font-bold">1,100</span>
         </div>
 
         {/* Card 4 */}
-        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-slate-700">
-          <span className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        <div className="flex flex-col justify-between rounded-lg text-card-foreground border border-border bg-card p-4 transition-colors hover:border-slate-700">
+          <span className="text-xs font-semibold tracking-wider uppercase">
             Total Admins
           </span>
-          <span className="mt-1 text-2xl font-bold text-white">5</span>
+          <span className="mt-1 text-2xl font-bold">5</span>
         </div>
-      </div>
-
-      {/* Controls Area */}
-      <div className="mb-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="w-full max-w-sm">
-          <Input
-            placeholder="Search all users..."
-            value={globalFilter}
-            onChange={(e) => setGlobalFilter(e.target.value)}
-            className="border-border bg-popover text-foreground placeholder:text-accent-foreground-muted focus-visible:ring-emerald-400"
-          />
-        </div>
-        <Button className="bg-emerald-500 font-medium text-white hover:bg-emerald-600">
-          Create User
-        </Button>
       </div>
 
       <div className="container mx-auto py-10">
+        {/* Controls Area */}
+        <div className="mb-6 flex items-center justify-between gap-4 sm:flex-row">
+          <div className="w-full max-w-sm">
+            <Input
+              placeholder="Search all users..."
+              value={globalFilter}
+              onChange={(e) => setGlobalFilter(e.target.value)}
+              className="placeholder:text-accent-foreground-muted border-border bg-popover text-foreground focus-visible:ring-emerald-400"
+            />
+          </div>
+          <AddUsersButton />
+        </div>
+
         <DataTable columns={columns} data={data} globalFilter={globalFilter} />
       </div>
     </>
