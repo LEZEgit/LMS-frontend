@@ -87,7 +87,7 @@ export default function Users() {
 
   return (
     <>
-      <div className="mb-6 grid w-full grid-cols-2 grid-rows-2 gap-4 pt-1 sm:grid-cols-2 sm:grid-rows-1 lg:grid-cols-4 text-card-foreground">
+      <div className="mb-6 grid w-full grid-cols-2 grid-rows-2 gap-4 pt-1 text-card-foreground sm:grid-cols-2 sm:grid-rows-1 lg:grid-cols-4">
         {/* Card 1 */}
         <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 transition-colors hover:border-slate-700">
           <span className="text-xs font-semibold tracking-wider uppercase">
@@ -97,7 +97,7 @@ export default function Users() {
         </div>
 
         {/* Card 2 */}
-        <div className="flex flex-col justify-between rounded-lg border text-card-foreground border-border bg-card p-4 transition-colors hover:border-slate-700">
+        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 text-card-foreground transition-colors hover:border-slate-700">
           <span className="text-xs font-semibold tracking-wider uppercase">
             Active Users
           </span>
@@ -105,7 +105,7 @@ export default function Users() {
         </div>
 
         {/* Card 3 */}
-        <div className="flex flex-col justify-between rounded-lg border text-card-foreground border-border bg-card p-4 transition-colors hover:border-slate-700">
+        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 text-card-foreground transition-colors hover:border-slate-700">
           <span className="text-xs font-semibold tracking-wider uppercase">
             Total Readers
           </span>
@@ -113,7 +113,7 @@ export default function Users() {
         </div>
 
         {/* Card 4 */}
-        <div className="flex flex-col justify-between rounded-lg text-card-foreground border border-border bg-card p-4 transition-colors hover:border-slate-700">
+        <div className="flex flex-col justify-between rounded-lg border border-border bg-card p-4 text-card-foreground transition-colors hover:border-slate-700">
           <span className="text-xs font-semibold tracking-wider uppercase">
             Total Admins
           </span>
@@ -123,8 +123,8 @@ export default function Users() {
 
       <div className="container mx-auto py-10">
         {/* Controls Area */}
-        <div className="mb-6 flex items-center justify-between gap-4 sm:flex-row">
-          <div className="w-full max-w-sm">
+        <div className="mb-6 flex flex-col items-center justify-between gap-4 md:flex-row">
+          <div className="max-w-sm md:w-full">
             <Input
               placeholder="Search all users..."
               value={globalFilter}

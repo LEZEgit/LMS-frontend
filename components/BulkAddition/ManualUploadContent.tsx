@@ -57,7 +57,7 @@ export function ManualUploadContent({
       </div>
 
       <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-2">
-        <div className="flex gap-4">
+        <div className="flex-col md:flex gap-4">
           <div className="flex-1">
             <label className="mb-1.5 block text-xs font-medium text-foreground">First Name (Required)</label>
             <input

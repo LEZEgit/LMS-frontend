@@ -23,7 +23,7 @@ export default function AddUsersInBulk() {
   const [viewState, setViewState] = useState<ViewState>("idle")
   const [users, setUsers] = useState<UserEntry[]>([createNewUser()])
   const [currentIndex, setCurrentIndex] = useState(0)
-  
+
   const containerRef = useRef<HTMLDivElement>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
@@ -50,15 +50,18 @@ export default function AddUsersInBulk() {
     }
   }, [])
 
-  const handleOptionClick = async (e: React.MouseEvent, type: 'file' | 'manual') => {
+  const handleOptionClick = async (
+    e: React.MouseEvent,
+    type: "file" | "manual"
+  ) => {
     e.stopPropagation()
-    
-    if (type === 'file') {
+
+    if (type === "file") {
       setViewState("file_upload")
       return
     }
-    
-    if (type === 'manual') {
+
+    if (type === "manual") {
       setUsers([createNewUser()])
       setCurrentIndex(0)
       setViewState("manual_upload")
@@ -78,7 +81,7 @@ export default function AddUsersInBulk() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       setViewState("uploading")
-      
+
       // --- REMOVE THIS BLOCK LATER (Simulated delay) ---
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
       timeoutRef.current = setTimeout(() => {
@@ -96,11 +99,11 @@ export default function AddUsersInBulk() {
   }
 
   const handleAddUsersSubmit = async () => {
-    const queuedUsers = users.filter(u => u.isQueued)
+    const queuedUsers = users.filter((u) => u.isQueued)
     if (queuedUsers.length === 0) return
 
     setViewState("uploading")
-    
+
     // --- REMOVE THIS BLOCK LATER (Simulated delay) ---
     if (timeoutRef.current) clearTimeout(timeoutRef.current)
     timeoutRef.current = setTimeout(() => {
@@ -144,9 +147,9 @@ export default function AddUsersInBulk() {
   }
 
   const currentUser = users[currentIndex] || createNewUser()
-  
+
   const updateCurrent = (updates: Partial<UserEntry>) => {
-    setUsers(prev => {
+    setUsers((prev) => {
       const newUsers = [...prev]
       newUsers[currentIndex] = { ...newUsers[currentIndex], ...updates }
       return newUsers
@@ -154,10 +157,12 @@ export default function AddUsersInBulk() {
   }
 
   const isCurrentValid = () => {
-    return currentUser.firstName.trim() !== '' && 
-           currentUser.lastName.trim() !== '' && 
-           currentUser.email.trim() !== '' && 
-           currentUser.password.trim() !== ''
+    return (
+      currentUser.firstName.trim() !== "" &&
+      currentUser.lastName.trim() !== "" &&
+      currentUser.email.trim() !== "" &&
+      currentUser.password.trim() !== ""
+    )
   }
 
   const handleDeleteCurrent = () => {
@@ -174,9 +179,13 @@ export default function AddUsersInBulk() {
 
   const handleAddToQueue = () => {
     if (!isCurrentValid()) return
-    setUsers(prev => {
+    setUsers((prev) => {
       const newUsers = [...prev]
-      newUsers[currentIndex] = { ...newUsers[currentIndex], isQueued: true, isEditing: false }
+      newUsers[currentIndex] = {
+        ...newUsers[currentIndex],
+        isQueued: true,
+        isEditing: false,
+      }
       return [...newUsers, createNewUser()]
     })
     setCurrentIndex(users.length)
@@ -188,10 +197,12 @@ export default function AddUsersInBulk() {
   const isManualUpload = viewState === "manual_upload"
 
   const isFormDisabled = currentUser.isQueued && !currentUser.isEditing
-  const canSubmit = users.filter(u => u.isQueued).length > 0 && !users.some(u => u.isEditing)
+  const canSubmit =
+    users.filter((u) => u.isQueued).length > 0 &&
+    !users.some((u) => u.isEditing)
 
   return (
-    <div className="relative flex items-center justify-center  bg-background p-4">
+    <div className="relative flex items-center justify-center bg-background p-4">
       <AnimatePresence>
         {(isOpen || isFileUpload || isManualUpload) && (
           <motion.div
@@ -209,14 +220,29 @@ export default function AddUsersInBulk() {
         ref={containerRef}
         layout
         animate={{
-          width: isManualUpload ? 520 : isFileUpload ? 320 : isOpen ? 240 : isUploading ? 160 : 140,
-          height: isManualUpload ? 560 : isFileUpload ? 320 : isOpen ? 164 : isUploading ? 88 : 44,
+          // This ensures it never exceeds 95% of the screen width on mobile
+          width: isManualUpload
+            ? "min(520px, 95vw)"
+            : isFileUpload
+              ? "min(320px, 90vw)"
+              : isOpen
+                ? 240
+                : 140,
+
+          height: isManualUpload
+            ? "min(560px, 80vh)" // Also cap height so it doesn't bury the "Add" button
+            : isFileUpload
+              ? 320
+              : isOpen
+                ? 164
+                : 44,
           borderRadius: isOpen || isFileUpload || isManualUpload ? 16 : 12,
-          zIndex: isOpen || isUploading || isFileUpload || isManualUpload ? 50 : 10,
+          zIndex:
+            isOpen || isUploading || isFileUpload || isManualUpload ? 50 : 10,
         }}
         style={{ transformOrigin: "top right" }}
         transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-        className={`absolute right-0 top-[-5px] overflow-hidden border border-border bg-card shadow-sm ${viewState === "idle" ? "cursor-pointer transition-colors hover:bg-accent/50" : ""}`}
+        className={`absolute top-0 md:top-[-5px] md:right-0 overflow-hidden border border-border bg-card shadow-sm ${viewState === "idle" ? "cursor-pointer transition-colors hover:bg-accent/50" : ""}`}
         onClick={() => viewState === "idle" && setViewState("open")}
       >
         {/* The + / Separator */}
@@ -226,7 +252,12 @@ export default function AddUsersInBulk() {
             left: isOpen ? 16 : 24,
             width: isOpen ? 208 : 14,
             height: isOpen ? 1 : 2,
-            opacity: isUploading || isFileUpload || isManualUpload ? 0 : isOpen ? 0.2 : 1,
+            opacity:
+              isUploading || isFileUpload || isManualUpload
+                ? 0
+                : isOpen
+                  ? 0.2
+                  : 1,
           }}
           transition={{ type: "spring", bounce: 0, duration: 0.4 }}
           className="absolute origin-left rounded-full bg-foreground"
@@ -237,7 +268,12 @@ export default function AddUsersInBulk() {
             left: isOpen ? 16 : 30,
             width: 2,
             height: isOpen ? 0 : 16,
-            opacity: isUploading || isFileUpload || isManualUpload ? 0 : isOpen ? 0 : 1,
+            opacity:
+              isUploading || isFileUpload || isManualUpload
+                ? 0
+                : isOpen
+                  ? 0
+                  : 1,
           }}
           transition={{ type: "spring", bounce: 0, duration: 0.4 }}
           className="absolute origin-top rounded-full bg-foreground"
@@ -249,7 +285,12 @@ export default function AddUsersInBulk() {
             top: isOpen ? 12 : 12,
             left: isOpen ? 16 : 46,
             scale: isOpen ? 0.85 : 1,
-            opacity: isUploading || isFileUpload || isManualUpload ? 0 : isOpen ? 0.7 : 1,
+            opacity:
+              isUploading || isFileUpload || isManualUpload
+                ? 0
+                : isOpen
+                  ? 0.7
+                  : 1,
           }}
           transition={{ type: "spring", bounce: 0, duration: 0.4 }}
           className="absolute origin-top-left text-sm font-medium whitespace-nowrap text-foreground"
@@ -259,17 +300,15 @@ export default function AddUsersInBulk() {
 
         {/* Dropdown Content */}
         <AnimatePresence>
-          {isOpen && (
-            <DropdownContent handleOptionClick={handleOptionClick} />
-          )}
+          {isOpen && <DropdownContent handleOptionClick={handleOptionClick} />}
         </AnimatePresence>
 
         {/* File Upload State Content */}
         <AnimatePresence>
           {isFileUpload && (
-            <FileUploadContent 
-              setViewState={setViewState} 
-              handleFileUpload={handleFileUpload} 
+            <FileUploadContent
+              setViewState={setViewState}
+              handleFileUpload={handleFileUpload}
             />
           )}
         </AnimatePresence>
@@ -277,7 +316,7 @@ export default function AddUsersInBulk() {
         {/* Manual Upload State Content */}
         <AnimatePresence>
           {isManualUpload && (
-              <ManualUploadContent
+            <ManualUploadContent
               setViewState={setViewState}
               users={users}
               currentIndex={currentIndex}
@@ -290,16 +329,13 @@ export default function AddUsersInBulk() {
               handleAddUsersSubmit={handleAddUsersSubmit}
               isFormDisabled={isFormDisabled}
               canSubmit={canSubmit}
-              />
-            )}
-            
+            />
+          )}
         </AnimatePresence>
 
         {/* Uploading State Content */}
         <AnimatePresence>
-          {isUploading && (
-            <UploadingContent handleCancel={handleCancel} />
-          )}
+          {isUploading && <UploadingContent handleCancel={handleCancel} />}
         </AnimatePresence>
       </motion.div>
     </div>
