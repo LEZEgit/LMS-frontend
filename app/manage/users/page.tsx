@@ -1,11 +1,9 @@
 "use client"
-import { Button } from "@/components/ui/button"
 import { columns, User } from "./columns"
 import { DataTable } from "./data-table"
 import { useState } from "react"
 import { Input } from "@/components/ui/input"
-import { Search } from "lucide-react"
-import AddUsersButton from "@/components/AddUsersButton"
+import AddUsersInBulk from "@/components/BulkAddUsers"
 
 // async function getData(): Promise<User[]> { // would be useful when connecting with the backend
 // Fetch data from API here.
@@ -134,7 +132,7 @@ export default function Users() {
               className="placeholder:text-accent-foreground-muted border-border bg-popover text-foreground focus-visible:ring-emerald-400"
             />
           </div>
-          <AddUsersButton />
+          <AddUsersInBulk />
         </div>
 
         <DataTable columns={columns} data={data} globalFilter={globalFilter} />
